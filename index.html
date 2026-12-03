@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pantry</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Pantry</h1>
+      <p class="subtitle">A shopping list that remembers what you need.</p>
+      <form id="add-form" class="row">
+        <label class="visually-hidden" for="new-item">New item</label>
+        <input id="new-item" name="item" placeholder="Add an item, e.g. Oat milk" autocomplete="off" />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="items" aria-label="Shopping list"></ul>
+      <p id="empty" class="empty">Your list is empty.</p>
+      <button id="clear" type="button" class="link">Clear the list</button>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
