@@ -19,6 +19,19 @@ const input = document.querySelector("#new-item");
 const list = document.querySelector("#items");
 const empty = document.querySelector("#empty");
 const clear = document.querySelector("#clear");
+const search = document.querySelector("#search");
+const left = document.querySelector("#left");
+const noMatch = document.querySelector("#no-match");
+
+function matchesSearch(item) {
+  const query = search.value.trim();
+  return query === "" || item.name.includes(query);
+}
+
+function leftLabel() {
+  const count = items.filter((item) => !item.done).length;
+  return count === 1 ? "1 item left" : `${count} items left`;
+}
 
 function renderItem(item) {
   const li = document.createElement("li");
@@ -54,9 +67,12 @@ function renderItem(item) {
 }
 
 function render() {
-  list.replaceChildren(...items.map(renderItem));
+  const shown = items.filter(matchesSearch);
+  list.replaceChildren(...shown.map(renderItem));
   empty.hidden = items.length > 0;
+  noMatch.hidden = items.length === 0 || shown.length > 0;
   clear.hidden = items.length === 0;
+  left.textContent = items.length === 0 ? "" : leftLabel();
 }
 
 function update() {
@@ -72,6 +88,8 @@ form.addEventListener("submit", (event) => {
   input.value = "";
   update();
 });
+
+search.addEventListener("input", render);
 
 clear.addEventListener("click", () => {
   items = [];
