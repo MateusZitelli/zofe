@@ -15,7 +15,13 @@
         <input id="new-item" name="item" placeholder="Add an item, e.g. Oat milk" autocomplete="off" />
         <button type="submit">Add</button>
       </form>
+      <div class="toolbar">
+        <label class="visually-hidden" for="search">Search the list</label>
+        <input id="search" type="search" placeholder="Search the list" autocomplete="off" />
+        <span id="left" class="left" aria-live="polite"></span>
+      </div>
       <ul id="items" aria-label="Shopping list"></ul>
+      <p id="no-match" class="empty" hidden>No items match your search.</p>
       <p id="empty" class="empty">Your list is empty.</p>
       <button id="clear" type="button" class="link">Clear the list</button>
     </main>
